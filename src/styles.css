@@ -1,0 +1,931 @@
+/* ==========================================================================
+   1. Base & Reset
+   ========================================================================== */
+
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Lato, Helvetica, Arial, sans-serif;
+  color: #202122;
+  background-color: #ffffff;
+  font-size: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background-color: #ffffff;
+}
+
+a {
+  color: #3366cc;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.wiki-shell {
+  min-height: 100vh;
+}
+
+/* ==========================================================================
+   2. Header & Search
+   ========================================================================== */
+
+.wiki-header {
+  height: 86px;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 12px 52px;
+}
+
+.menu-button {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  background: transparent;
+  padding: 4px 1px;
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.menu-button span {
+  height: 2px;
+  background: #54595d;
+  width: 22px;
+  display: block;
+}
+
+/* Wordmark Logo */
+.wordmark {
+  color: #000000;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  text-decoration: none;
+  min-width: 220px;
+  flex-shrink: 0;
+}
+
+.wordmark:hover {
+  text-decoration: none;
+}
+
+.wordmark__title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wordmark__title {
+  font-family: "Linux Libertine", Georgia, "Times New Roman", Times, serif;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  color: #000000;
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.wordmark__initial {
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.wordmark__sc {
+  font-size: 19px;
+  font-variant: small-caps;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.wordmark__badge {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.1));
+  transition: transform 0.2s ease;
+  margin-left: 2px;
+}
+
+.wordmark:hover .wordmark__badge {
+  transform: rotate(8deg) scale(1.08);
+}
+
+.wordmark__tagline {
+  font-family: "Linux Libertine", Georgia, "Times New Roman", serif;
+  font-size: 12.5px;
+  color: #54595d;
+  letter-spacing: 0.2px;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+/* Search Bar */
+.search {
+  height: 40px;
+  max-width: 594px;
+  width: 100%;
+  display: flex;
+  border: 1px solid #a2a9b1;
+}
+
+.search:focus-within {
+  border-color: #3366cc;
+  box-shadow: inset 0 0 0 1px #3366cc;
+}
+
+.search__icon {
+  width: 44px;
+  position: relative;
+  flex: none;
+}
+
+.search__icon::before {
+  content: "";
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border: 2px solid #72777d;
+  border-radius: 50%;
+  top: 10px;
+  left: 13px;
+}
+
+.search__icon::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 2px;
+  transform: rotate(45deg);
+  background: #72777d;
+  top: 25px;
+  left: 26px;
+}
+
+.search input {
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  flex: 1;
+  color: #202122;
+  font-size: 16px;
+}
+
+.search button {
+  border: 0;
+  border-left: 1px solid #a2a9b1;
+  background: #f8f9fa;
+  padding: 0 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.account-nav {
+  margin-left: auto;
+  white-space: nowrap;
+  display: flex;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   3. Main Multi-Column Layout
+   ========================================================================== */
+
+.wiki-layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: 205px minmax(0, 1185px) 205px;
+  gap: 50px;
+  padding: 21px 72px 50px;
+}
+
+/* Rail Hide/Show Grid Variations */
+.contents-hidden {
+  grid-template-columns: minmax(0, 1185px) 205px;
+}
+
+.contents-hidden .article {
+  grid-column: 1;
+}
+
+.appearance-hidden {
+  grid-template-columns: 205px minmax(0, 1185px);
+}
+
+.appearance-hidden .article {
+  grid-column: 2;
+}
+
+.contents-hidden.appearance-hidden {
+  grid-template-columns: minmax(0, 1185px);
+}
+
+.contents-hidden.appearance-hidden .article {
+  grid-column: 1;
+}
+
+/* ==========================================================================
+   4. Sidebars & Rails
+   ========================================================================== */
+
+.contents-rail,
+.appearance-rail {
+  font-size: 16px;
+  padding-top: 68px;
+}
+
+.contents-rail.is-hidden,
+.appearance-rail.is-hidden {
+  display: none;
+}
+
+.rail-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eaecf0;
+}
+
+.rail-heading button {
+  color: #202122;
+  border: 0;
+  background: #eaecf0;
+  border-radius: 2px;
+  padding: 4px 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.contents-rail nav {
+  display: grid;
+  gap: 13px;
+  padding-top: 14px;
+}
+
+.contents-rail .current {
+  color: #202122;
+  font-weight: 700;
+}
+
+/* Floating Show Buttons */
+.show-panel {
+  position: absolute;
+  top: 89px;
+  border: 1px solid #a2a9b1;
+  color: #3366cc;
+  background: #f8f9fa;
+  padding: 7px 10px;
+  font-size: 14px;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.show-panel:hover {
+  background: #eaecf0;
+}
+
+.contents-show {
+  left: 16px;
+}
+
+.appearance-show {
+  right: 16px;
+}
+
+/* ==========================================================================
+   5. Article Content & Infobox
+   ========================================================================== */
+
+.article {
+  min-width: 0;
+}
+
+.article-title-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  border-bottom: 1px solid #a2a9b1;
+}
+
+.article-title-row h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1.2;
+  margin: 0;
+}
+
+/* Language Switcher */
+.language-wrap {
+  position: relative;
+}
+
+.language-button {
+  color: #3366cc;
+  border: 0;
+  background: transparent;
+  padding: 0 0 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.language-button span {
+  font-size: 23px;
+  margin-right: 4px;
+}
+
+.language-button b {
+  font-size: 18px;
+  margin-left: 5px;
+}
+
+.language-menu {
+  position: absolute;
+  z-index: 4;
+  right: 0;
+  top: 38px;
+  width: 168px;
+  padding: 6px 0;
+  border: 1px solid #a2a9b1;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.language-menu button {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #3366cc;
+  padding: 8px 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.language-menu button:hover,
+.language-menu button.selected {
+  background: #eaecf0;
+  color: #202122;
+}
+
+/* Article Tabs */
+.article-tabs {
+  height: 40px;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #c8ccd1;
+}
+
+.article-tabs > div {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+}
+
+.article-tabs a {
+  color: #3366cc;
+  display: flex;
+  align-items: center;
+  border-bottom: 2px solid transparent;
+}
+
+.article-tabs a.active {
+  color: #202122;
+  border-bottom-color: #202122;
+}
+
+.more-button {
+  font-size: 27px;
+  border: 0;
+  background: transparent;
+  line-height: 25px;
+  cursor: pointer;
+}
+
+.from-wikipedia {
+  margin: 13px 0 17px;
+  color: #54595d;
+  font-size: 13px;
+}
+
+/* Lead Section & Infobox */
+.lead-section {
+  font-size: 20px;
+  line-height: 1.62;
+}
+
+.lead-section p {
+  margin: 0 0 18px;
+}
+
+.profile-infobox {
+  float: right;
+  width: 340px;
+  border: 1px solid #a2a9b1;
+  background: #f8f9fa;
+  margin: 18px 0 18px 32px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.profile-infobox h2 {
+  font-size: 22px;
+  text-align: center;
+  margin: 8px 8px 6px;
+}
+
+.portrait-wrap {
+  margin: 6px 16px 8px;
+  display: flex;
+  justify-content: center;
+}
+
+.portrait-img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  object-position: top center;
+  border: 1px solid #a2a9b1;
+  background: #eaecf0;
+  border-radius: 2px;
+}
+
+.portrait-caption {
+  text-align: center;
+  margin: 4px 0 10px;
+  color: #54595d;
+  font-size: 14px;
+}
+
+.profile-infobox dl {
+  margin: 0 9px 9px;
+}
+
+.profile-infobox dl > div {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  gap: 7px;
+  margin: 7px 0;
+}
+
+.profile-infobox dt {
+  font-weight: 700;
+}
+
+.profile-infobox dd {
+  margin: 0;
+}
+
+/* Generic Article Sections */
+.wiki-section {
+  clear: both;
+  font-size: 16px;
+  line-height: 1.62;
+  margin-top: 28px;
+}
+
+.wiki-section h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 29px;
+  font-weight: 400;
+  line-height: 1.25;
+  border-bottom: 1px solid #a2a9b1;
+  margin: 0 0 13px;
+}
+
+.wiki-section h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.wiki-section p {
+  margin: 0 0 14px;
+}
+
+.wiki-section ul {
+  margin: 5px 0 16px;
+  padding-left: 25px;
+}
+
+.wiki-section li {
+  margin: 4px 0;
+}
+
+.wiki-entry {
+  margin: 0 0 20px;
+}
+
+.entry-meta {
+  color: #54595d;
+  font-size: 15px;
+}
+
+/* Wiki Tables */
+.wiki-table-wrap {
+  overflow-x: auto;
+}
+
+.wiki-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+.wiki-table th,
+.wiki-table td {
+  border: 1px solid #a2a9b1;
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.wiki-table thead th {
+  background: #eaecf0;
+  text-align: center;
+}
+
+.wiki-table tbody th {
+  background: #f8f9fa;
+}
+
+.wiki-table small {
+  color: #54595d;
+}
+
+/* Skills Definition List */
+.skills-list {
+  margin: 0;
+}
+
+.skills-list > div {
+  display: grid;
+  grid-template-columns: 225px 1fr;
+  border-bottom: 1px solid #eaecf0;
+  padding: 8px 0;
+}
+
+.skills-list dt {
+  font-weight: 700;
+}
+
+.skills-list dd {
+  margin: 0;
+}
+
+/* ==========================================================================
+   6. Appearance Options (Right Sidebar)
+   ========================================================================== */
+
+.appearance-option {
+  border-bottom: 1px solid #eaecf0;
+  padding: 11px 0 14px;
+}
+
+.appearance-option h3 {
+  font-size: 16px;
+  font-weight: 400;
+  color: #54595d;
+  margin: 0 0 13px;
+}
+
+.appearance-choice {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+  padding: 0;
+  color: inherit;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.appearance-choice:hover {
+  color: #3366cc;
+}
+
+.radio {
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  border: 1px solid #72777d;
+  position: relative;
+}
+
+.radio.selected {
+  border: 7px solid #3366cc;
+}
+
+/* ==========================================================================
+   7. Search Results
+   ========================================================================== */
+
+.search-results {
+  margin: 20px 0 26px;
+  padding: 14px 18px;
+  border: 1px solid #a2a9b1;
+  background: #f8f9fa;
+  line-height: 1.45;
+}
+
+.search-results h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 25px;
+  font-weight: 400;
+  margin: 0 0 8px;
+  border-bottom: 1px solid #a2a9b1;
+}
+
+.search-results ol {
+  margin: 0;
+  padding-left: 24px;
+}
+
+.search-results li {
+  margin: 11px 0;
+}
+
+.search-results li > a {
+  font-size: 18px;
+}
+
+.search-results p {
+  margin: 2px 0 0;
+  color: #54595d;
+}
+
+/* ==========================================================================
+   8. Typography & Width Modifiers
+   ========================================================================== */
+
+.text-small {
+  font-size: 14px;
+}
+.text-small .lead-section {
+  font-size: 18px;
+}
+.text-small .article-title-row h1 {
+  font-size: 36px;
+}
+
+.text-large {
+  font-size: 18px;
+}
+.text-large .lead-section {
+  font-size: 22px;
+}
+.text-large .article-title-row h1 {
+  font-size: 44px;
+}
+.text-large .wiki-section h2 {
+  font-size: 32px;
+}
+
+.width-wide .wiki-layout {
+  grid-template-columns: 175px minmax(0, 1fr) 175px;
+  gap: 28px;
+  padding-left: 35px;
+  padding-right: 35px;
+}
+.width-wide .contents-hidden {
+  grid-template-columns: minmax(0, 1fr) 175px;
+}
+.width-wide .appearance-hidden {
+  grid-template-columns: 175px minmax(0, 1fr);
+}
+.width-wide .contents-hidden.appearance-hidden {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* ==========================================================================
+   9. Dark Mode Theme
+   ========================================================================== */
+
+.theme-dark {
+  color: #eaecf0;
+  background-color: #202122;
+}
+
+.theme-dark body,
+.theme-dark .wiki-shell {
+  background-color: #202122;
+}
+
+.theme-dark a,
+.theme-dark .language-button {
+  color: #8ab4f8;
+}
+
+.theme-dark .wordmark,
+.theme-dark .wordmark__title,
+.theme-dark .article-tabs a.active {
+  color: #eaecf0;
+}
+
+.theme-dark .wordmark__tagline {
+  color: #a2a9b1;
+}
+
+.theme-dark .search,
+.theme-dark .search input,
+.theme-dark .search button,
+.theme-dark .profile-infobox,
+.theme-dark .wiki-table,
+.theme-dark .language-menu,
+.theme-dark .search-results {
+  background-color: #27292d;
+  color: #eaecf0;
+  border-color: #72777d;
+}
+
+.theme-dark .search button,
+.theme-dark .show-panel {
+  background-color: #34373c;
+  color: #eaecf0;
+}
+
+.theme-dark .show-panel:hover {
+  background-color: #40444a;
+}
+
+.theme-dark .article-title-row,
+.theme-dark .article-tabs,
+.theme-dark .wiki-section h2,
+.theme-dark .rail-heading,
+.theme-dark .appearance-option,
+.theme-dark .skills-list > div {
+  border-color: #72777d;
+}
+
+.theme-dark .entry-meta,
+.theme-dark .wiki-table small,
+.theme-dark .search-results p,
+.theme-dark .from-wikipedia,
+.theme-dark .portrait-caption {
+  color: #c8ccd1;
+}
+
+.theme-dark .portrait-img {
+  border-color: #72777d;
+}
+
+.theme-dark .wiki-table thead th,
+.theme-dark .wiki-table tbody th,
+.theme-dark .language-menu button:hover,
+.theme-dark .language-menu button.selected {
+  background-color: #34373c;
+}
+
+.theme-dark .menu-button span {
+  background: #eaecf0;
+}
+
+/* ==========================================================================
+   10. Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1300px) {
+  .wiki-header {
+    padding: 12px 24px;
+  }
+  .wiki-layout {
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 30px;
+    padding: 21px 32px 50px;
+  }
+  .contents-hidden {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .appearance-hidden {
+    grid-template-columns: 180px minmax(0, 1fr);
+  }
+  .contents-hidden.appearance-hidden {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .contents-hidden .article,
+  .contents-hidden.appearance-hidden .article {
+    grid-column: 1;
+  }
+  .appearance-hidden .article {
+    grid-column: 2;
+  }
+  .appearance-rail,
+  .appearance-show {
+    display: none;
+  }
+  .contents-show {
+    left: 8px;
+  }
+}
+
+@media (max-width: 900px) {
+  .wiki-header {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  .search {
+    order: 2;
+    max-width: none;
+    flex-basis: 100%;
+  }
+  .account-nav {
+    margin-left: 0;
+  }
+  .wiki-layout {
+    display: block;
+    padding: 15px 20px 40px;
+  }
+  .contents-rail,
+  .appearance-rail {
+    display: none;
+  }
+  .profile-infobox {
+    width: 310px;
+  }
+  .article-title-row h1 {
+    font-size: 34px;
+  }
+  .contents-show,
+  .appearance-show {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .wiki-header {
+    padding: 12px 16px;
+  }
+  .wordmark {
+    min-width: 0;
+  }
+  .wordmark__initial {
+    font-size: 19px;
+  }
+  .wordmark__sc {
+    font-size: 14px;
+  }
+  .wordmark__badge {
+    width: 16px;
+    height: 16px;
+  }
+  .wordmark__tagline {
+    font-size: 11px;
+  }
+  .account-nav {
+    font-size: 14px;
+  }
+  .article-tabs {
+    overflow-x: auto;
+    gap: 20px;
+  }
+  .article-tabs > div {
+    gap: 15px;
+  }
+  .article-tabs > div:last-child a:not(.active) {
+    display: none;
+  }
+  .language-button {
+    font-size: 0;
+  }
+  .language-button span {
+    font-size: 22px;
+  }
+  .profile-infobox {
+    float: none;
+    width: 100%;
+    margin: 16px 0 18px;
+  }
+  .lead-section {
+    font-size: 18px;
+  }
+  .skills-list > div {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  .wiki-layout {
+    padding: 12px 16px 30px;
+  }
+}
